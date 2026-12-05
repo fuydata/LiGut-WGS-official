@@ -13,17 +13,11 @@ parser.add_argument("-i", "--input-dir", help="Reads all fasta/fastq/fastq.gz fi
 
 parser.add_argument("-b", "--batch-name", help="Batch name", required=True)
 
-parser.add_argument("-r", "--ref-genome", help="Batch name", default="bacteria")
+parser.add_argument("-r", "--ref-genome", help="Whether you want to detect 'bacteria', 'virus', or 'both'. Default is 'bacteria.'", default="bacteria")
 
 parser.add_argument("-q", "--quality-score", type=int, default=20, help="reads with phred value below this will be filtered out.")
 
-parser.add_argument("-t", "--threads", type=int, default=1, help="reads with phred value below this will be filtered out.")
-
-parser.add_argument("-c", "--cores", type=int, default=8, help="reads with phred value below this will be filtered out.")
-
-parser.add_argument("-p", "--preprocessing-tool", help = "preprocessing tool", default="trimgalore")
-
-parser.add_argument("-s", "--skip-init", type=bool, default=False, help="set this to True if the directory and TrimGalore files are already created, and you just need to run the Cromwell pipeline.")
+parser.add_argument("-t", "--threads", type=int, default=1, help="number of samples to process at the same time")
 
 args = parser.parse_args()
 
@@ -144,7 +138,7 @@ def run_workflow(entry):
     -t {tmp_path} \
     -q {qc_before} \
     -r {args.ref_genome} \
-    -p {args.preprocessing_tool} \
+    -p {"trimgalore"} \
     -n {entry['sample_name_with_designation']} > {log_path}/{entry['sample_name_with_designation']}_progress.txt 2>&1 
     """
 
